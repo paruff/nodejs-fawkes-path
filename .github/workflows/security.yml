@@ -1,0 +1,56 @@
+# Copyright (c) 2025  Philip Ruff
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+# DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+# OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+# OR OTHER DEALINGS IN THE SOFTWARE.
+
+name: Security Checks
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  # A secret fails the run. Add an allowlist to .gitleaks.toml for false positives.
+  secrets:
+    name: Secrets
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
+    with:
+      scan-type: secrets
+      upload-sarif: false # findings are in the log; a private repo may lack code scanning
+
+  # Reports to code scanning; does not fail the run.
+  vulnerabilities:
+    name: Vulnerabilities
+    # Results go only to code scanning, which a private repo may not have.
+    # Remove this line if yours does.
+    if: "!github.event.repository.private"
+    uses: paruff/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
+    with:
+      scan-type: vulnerabilities
+      severity-threshold: "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL" # an exact list
+      fail-on-critical: false # report only; see the security tab
