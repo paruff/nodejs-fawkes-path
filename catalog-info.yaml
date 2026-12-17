@@ -22,7 +22,7 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: nodejs-fawkes-path
-  description: 
+  description: Node.js Express golden-path service (the Fawkes JavaScript golden path)
   annotations:
     github.com/project-slug: paruff/nodejs-fawkes-path
     backstage.io/kubernetes-id: nodejs-fawkes-path
