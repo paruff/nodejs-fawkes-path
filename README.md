@@ -75,7 +75,7 @@ Dockerfile. The buildpacks start the service from the `start` script in `package
 
 ```bash
 pack build nodejs-fawkes-path:dev \
-  --builder paketobuildpacks/ubuntu-noble-builder:0.0.249 \
+  --builder paketobuildpacks/ubuntu-noble-builder:0.0.250 \
   --env BP_NODE_VERSION='24.*'
 ```
 
